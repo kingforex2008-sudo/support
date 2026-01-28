@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopify Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --shopify-green: #27ae60;
+            --shopify-green-light: #2ecc71;
+            --shopify-green-dark: #219653;
+            --dark-bg: #0d1117;
+            --dark-bg-light: #161b22;
+            --dark-bg-lighter: #21262d;
+            --dark-text: #f0f6fc;
+            --dark-text-secondary: #8b949e;
+            --border-color: #30363d;
+            --client-bubble: #21262d;
+            --admin-bubble: #27ae60;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Landing Page Styles */
+        .landing-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-bg-light) 100%);
+        }
+
+        .shopify-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 4px 8px var(--shadow));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--shopify-green), var(--shopify-green-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--dark-text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .trust-line {
+            font-size: 1.1rem;
+            color: var(--dark-text-secondary);
+            margin-bottom: 3rem;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, var(--shopify-green), var(--shopify-green-light));
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--shopify-green-light), var(--shopify-green));
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .cta-button:hover::after {
+            opacity: 1;
+        }
+
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+            }
+            to {
+                box-shadow: 0 6px 25px rgba(39, 174, 96, 0.7);
+            }
+        }
+
+        /* Chat Interface Styles */
+        .chat-container {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--dark-bg);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-header {
+            background-color: var(--dark-bg-light);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--shopify-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--shopify-green-light);
+        }
+
+        .admin-avatar img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .admin-details h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .admin-details p {
+            font-size: 0.9rem;
+            color: var(--shopify-green-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--shopify-green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--dark-text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-close:hover {
+            background-color: var(--dark-bg-lighter);
+            color: var(--dark-text);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background-color: var(--dark-bg);
+        }
+
+        .message {
+            display: flex;
+            max-width: 75%;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .client-message {
+            align-self: flex-start;
+        }
+
+        .admin-message {
+            align-self: flex-end;
+        }
+
+        .message-bubble {
+            padding: 0.9rem 1.2rem;
+            border-radius: 18px;
+            position: relative;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .client-message .message-bubble {
+            background-color: var(--client-bubble);
+            border-top-left-radius: 4px;
+            color: var(--dark-text);
+        }
+
+        .admin-message .message-bubble {
+            background-color: var(--admin-bubble);
+            border-top-right-radius: 4px;
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--dark-text-secondary);
+            margin-top: 0.4rem;
+            display: block;
+            text-align: right;
+        }
+
+        .client-message .message-time {
+            text-align: left;
+        }
+
+        .chat-input-container {
+            padding: 1.2rem 1.5rem;
+            background-color: var(--dark-bg-light);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            background-color: var(--dark-bg-lighter);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            color: var(--dark-text);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .message-input:focus {
+            border-color: var(--shopify-green);
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+        }
+
+        .send-button {
+            background-color: var(--shopify-green);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .send-button:hover {
+            background-color: var(--shopify-green-light);
+            transform: scale(1.05);
+        }
+
+        .send-button:disabled {
+            background-color: var(--dark-bg-lighter);
+            color: var(--dark-text-secondary);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Hidden Admin Login */
+        .hidden-admin-access {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .admin-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--dark-text-secondary);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0.3;
+        }
+
+        .admin-dot:hover {
+            opacity: 0.7;
+            transform: scale(1.5);
+        }
+
+        /* Admin Login Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .admin-login-box {
+            background-color: var(--dark-bg-light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-login-box h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--shopify-green-light);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--dark-bg-lighter);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--dark-text);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .login-input:focus {
+            border-color: var(--shopify-green);
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--shopify-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-button:hover {
+            background-color: var(--shopify-green-light);
+        }
+
+        .login-error {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .admin-controls {
+            display: none;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .admin-logout {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--dark-text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .admin-logout:hover {
+            background-color: rgba(255, 59, 48, 0.1);
+            color: #ff3b30;
+            border-color: #ff3b30;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .chat-container {
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .chat-header {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .trust-line {
+                font-size: 0.95rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .message {
+                max-width: 90%;
+            }
+
+            .chat-input-container {
+                padding: 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: flex !important;
+        }
+
+        .admin-active .admin-controls {
+            display: block;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--shopify-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="shopify-logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#27ae60"/>
+                <path d="M50 30L70 40L50 50L30 40L50 30Z" fill="white"/>
+                <path d="M30 40V60L50 70L70 60V40L50 50L30 40Z" fill="white"/>
+                <path d="M50 70V50L70 60V80L50 70Z" fill="#1e8449"/>
+                <path d="M30 60V80L50 70V50L30 60Z" fill="#1e8449"/>
+            </svg>
+        </div>
+        <h1 class="main-title">Shopify Support</h1>
+        <p class="subtitle">Welcome to Shopify Support</p>
+        <p class="trust-line">Official assistance for store-related inquiries. Get help with your Shopify store from our dedicated support team.</p>
+        <button class="cta-button glow" id="startChatBtn">
+            <i class="fas fa-comment-dots" style="margin-right: 10px;"></i> Chat with Admin
+        </button>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <img src="https://cdn.shopify.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-symbol-646137e1c5bbe8c00c2baa0a7f07333972db0a5c5b8c3ad2f5fa0e2d79f2c0c8.svg" alt="Shopify Logo">
+                </div>
+                <div class="admin-details">
+                    <h3>Shopify Support Admin</h3>
+                    <p><span class="status-dot"></span> Online</p>
+                </div>
+            </div>
+            <div class="admin-controls">
+                <button class="admin-logout" id="adminLogoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            <button class="chat-close" id="closeChatBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be added here dynamically -->
+            <div class="message admin-message">
+                <div class="message-bubble">
+                    Hello! Welcome to Shopify Support. How can I assist you with your store today?
+                    <span class="message-time">10:00 AM</span>
+                </div>
+            </div>
+            <div class="message client-message">
+                <div class="message-bubble">
+                    Hi, I need help setting up payment processing for my store.
+                    <span class="message-time">10:02 AM</span>
+                </div>
+            </div>
+            <div class="message admin-message">
+                <div class="message-bubble">
+                    I'd be happy to help you with that. Which payment gateway are you looking to set up?
+                    <span class="message-time">10:03 AM</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" class="message-input" id="messageInput" placeholder="Type your message here...">
+            <button class="send-button" id="sendButton">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Access -->
+    <div class="hidden-admin-access">
+        <div class="admin-dot" id="adminAccessDot"></div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-login-box">
+            <h2>Admin Login</h2>
+            <input type="password" class="login-input" id="adminCodeInput" placeholder="Enter admin code" maxlength="4">
+            <p class="login-error" id="loginError">Invalid admin code. Please try again.</p>
+            <button class="login-button" id="adminLoginBtn">Login as Admin</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const landingPage = document.getElementById('landingPage');
+        const chatContainer = document.getElementById('chatContainer');
+        const startChatBtn = document.getElementById('startChatBtn');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const adminAccessDot = document.getElementById('adminAccessDot');
+        const adminModal = document.getElementById('adminModal');
+        const adminCodeInput = document.getElementById('adminCodeInput');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const loginError = document.getElementById('loginError');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+
+        // State variables
+        let isAdminLoggedIn = false;
+        let messageCount = 0;
+        const ADMIN_CODE = "2008";
+
+        // Initialize the application
+        function init() {
+            // Check if admin is already logged in (from session storage)
+            if (sessionStorage.getItem('shopifyAdminLoggedIn') === 'true') {
+                isAdminLoggedIn = true;
+                document.body.classList.add('admin-active');
+            }
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Add a welcome message if chat is empty
+            if (chatMessages.children.length === 0) {
+                addMessage("Hello! Welcome to Shopify Support. How can I assist you with your store today?", "admin", getCurrentTime());
+            }
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Start chat button
+            startChatBtn.addEventListener('click', openChat);
+            
+            // Close chat button
+            closeChatBtn.addEventListener('click', closeChat);
+            
+            // Send message on button click
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key press
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Enable/disable send button based on input
+            messageInput.addEventListener('input', function() {
+                sendButton.disabled = messageInput.value.trim() === '';
+            });
+            
+            // Admin access dot
+            adminAccessDot.addEventListener('click', openAdminLogin);
+            
+            // Admin login button
+            adminLoginBtn.addEventListener('click', loginAsAdmin);
+            
+            // Admin logout button
+            adminLogoutBtn.addEventListener('click', logoutAdmin);
+            
+            // Close admin modal when clicking outside
+            adminModal.addEventListener('click', function(e) {
+                if (e.target === adminModal) {
+                    closeAdminLogin();
+                }
+            });
+            
+            // Allow closing admin modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !adminModal.classList.contains('hidden')) {
+                    closeAdminLogin();
+                }
+            });
+        }
+
+        // Open chat interface
+        function openChat() {
+            landingPage.style.display = 'none';
+            chatContainer.style.display = 'flex';
+            messageInput.focus();
+            
+            // Auto-scroll to bottom of chat
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 100);
+        }
+
+        // Close chat interface and return to landing page
+        function closeChat() {
+            chatContainer.style.display = 'none';
+            landingPage.style.display = 'flex';
+            messageInput.value = '';
+            sendButton.disabled = true;
+        }
+
+        // Send a new message
+        function sendMessage() {
+            const messageText = messageInput.value.trim();
+            
+            if (messageText === '') return;
+            
+            // Add client message
+            addMessage(messageText, "client", getCurrentTime());
+            
+            // Clear input and disable send button
+            messageInput.value = '';
+            sendButton.disabled = true;
+            messageInput.focus();
+            
+            // Auto-scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate admin reply after a delay (only if admin is logged in)
+            if (isAdminLoggedIn) {
+                // In a real application, this would be sent by the admin
+                // For demo purposes, we'll simulate an auto-reply
+                setTimeout(() => {
+                    const responses = [
+                        "I understand. Let me check that for you.",
+                        "Thanks for sharing that information. I'll help you with that.",
+                        "I can assist you with that. Could you provide more details?",
+                        "I'll look into this and get back to you shortly.",
+                        "That's a common issue. Let me guide you through the solution."
+                    ];
+                    
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addMessage(randomResponse, "admin", getCurrentTime());
+                    
+                    // Auto-scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000 + Math.random() * 2000);
+            } else {
+                // If admin is not logged in, show a waiting message
+                setTimeout(() => {
+                    addMessage("Our support admin will respond to your message shortly. Thank you for your patience.", "admin", getCurrentTime());
+                    
+                    // Auto-scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+        }
+
+        // Add a message to the chat
+        function addMessage(text, sender, time) {
+            messageCount++;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            
+            bubbleDiv.innerHTML = `${text} <span class="message-time">${time}</span>`;
+            
+            messageDiv.appendChild(bubbleDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Add animation
+            messageDiv.style.animation = 'fadeIn 0.3s ease-out';
+            
+            // Auto-scroll to bottom
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 50);
+            
+            return messageDiv;
+        }
+
+        // Get current time in HH:MM format
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Open admin login modal
+        function openAdminLogin() {
+            adminModal.classList.add('visible');
+            adminCodeInput.focus();
+        }
+
+        // Close admin login modal
+        function closeAdminLogin() {
+            adminModal.classList.remove('visible');
+            adminCodeInput.value = '';
+            loginError.style.display = 'none';
+        }
+
+        // Login as admin
+        function loginAsAdmin() {
+            const enteredCode = adminCodeInput.value;
+            
+            if (enteredCode === ADMIN_CODE) {
+                isAdminLoggedIn = true;
+                document.body.classList.add('admin-active');
+                sessionStorage.setItem('shopifyAdminLoggedIn', 'true');
+                
+                // Add a system message about admin login
+                addMessage("Support admin has joined the chat.", "admin", getCurrentTime());
+                
+                closeAdminLogin();
+            } else {
+                // Show error
+                loginError.style.display = 'block';
+                adminCodeInput.value = '';
+                adminCodeInput.focus();
+                
+                // Shake animation for error
+                adminCodeInput.style.animation = 'none';
+                setTimeout(() => {
+                    adminCodeInput.style.animation = 'fadeIn 0.3s ease-out';
+                }, 10);
+            }
+        }
+
+        // Logout admin
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.body.classList.remove('admin-active');
+            sessionStorage.removeItem('shopifyAdminLoggedIn');
+            
+            // Add a system message about admin logout
+            addMessage("Support admin has left the chat.", "admin", getCurrentTime());
+            
+            // Auto-scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
